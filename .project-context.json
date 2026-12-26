@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "projectName": "the-mansion-incident-msx",
+  "updatedAt": "2026-12-25T22:18:53.2205240-03:00",
+  "updatedBy": "DevContext 0.3.4",
+  "contextModel": "Personal-Personal",
+  "repositoryMode": "Standalone",
+  "repository": {
+    "identity": "Personal",
+    "gitHubAccount": "wilsonpilon",
+    "sshAlias": "github.com-pessoal",
+    "userName": "Wilson Pilon",
+    "userEmail": "wilsonpilon@outlook.com"
+  },
+  "copilot": {
+    "identity": "Personal",
+    "provider": "GitHub",
+    "account": "wilsonpilon",
+    "automaticAccountSwitch": false
+  },
+  "microsoft365Copilot": {
+    "enabled": false,
+    "automaticContextTransfer": false
+  },
+  "isolation": {
+    "required": false
+  }
+}
