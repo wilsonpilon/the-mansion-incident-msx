@@ -1,9 +1,9 @@
 # OUTLINE — The Mansion Incident (MSX 2+ Edition)
 
 > **Documento Vivo do Projeto** — Atualizado continuamente a cada marco, decisão técnica e release.  
-> **Release Atual:** `1.1` — Codinome: ***"The Shining"*** *(Stephen King)*  
+> **Release/Build Atual:** `1.2` — Codinome: ***"The Shining"*** *(Stephen King)*  
 > **Última Atualização:** 2026-11-26  
-> **Status:** Fase 1 — Concepção, Estudo do Material Base, Direção de Arte e Planejamento
+> **Status:** Fase 1/2 — Stub compilável em SDCC + MSXgl validado (`out/mansion.com` + `DOS2_mansion.dsk`)
 
 ---
 
@@ -108,10 +108,12 @@ O projeto segue um ciclo de **releases frequentes**, praticamente a cada conjunt
 - [x] Definição da política de versionamento `X.Y` com incremento automático de compilação e codinomes literários (Stephen King, Neil Gaiman, Clive Barker).
 - [x] Criação da documentação viva (`OUTLINE.md`), resumo executivo (`resume.txt`), `CHANGELOG.md`, `VERSION` e `README.md` ilustrado com créditos e aviso ao autor.
 - [x] Publicação do **Release `1.1` — *"The Shining"***.
+- [x] Criação do stub modular em `src/` (`core/`, `platform/`, `video/`, `audio/`, `rules/`, `ui/`, `data/`) e pastas de recursos em `assets/` (`images/`, `music/`, `sound/`, `texts/`, `fonts/`).
+- [x] Configuração do build MSXgl + SDCC (`build.bat`, `project_config.js`, `msxgl_config.h`) para MSX 2+ / MSX-DOS 2 com incremento automático de `Y` (`tools/bump_version.js` -> `src/version.h`).
+- [x] Validação da primeira compilação bem-sucedida (`v1.2`), gerando `out/mansion.com` (14.030 bytes) e `emul/dsk/DOS2_mansion.dsk`.
 
 ### 🔲 O que falta fazer (Visão Geral)
-- [ ] Configurar ambiente de compilação SDCC + MSXgl + script de incremento automático de `Y` a cada build.
-- [ ] Desenvolver motor de vídeo SCREEN 7 com fonte de 80 colunas (fallback 64 colunas), quebra de linha automática e paginação de texto.
+- [ ] Eliminar warnings de configuração no `msxgl_config.h` e refinar o motor de texto SCREEN 7 (word-wrap, paginação, acentuação PT-BR e alternância 80/64 colunas).
 - [ ] Estruturar banco de dados completo do Codex (54 cartas + *The Foyer* + 4 protagonistas + itens + pesquisas + perícias) carregado via MSX-DOS 2 / Memory Mapper.
 - [ ] Implementar motor do baralho (54 cartas) e gerador de números aleatórios (`1d6`/`2d6`).
 - [ ] Implementar motor de tabuleiro/mapa da mansão (grade dinâmica, *Check for Doors*, *Dead Ends*, *New Connections*, BFS/menor distância para *Backtracking*, rastreamento do *Nemesis*, raio de escuridão de `6♠`).
@@ -210,13 +212,30 @@ the-mansion-incident-msx/
 ├── resume.txt             # Resumo rápido em texto puro do que já foi feito
 ├── CHANGELOG.md           # Histórico de releases X.Y
 ├── VERSION                # Versão atual (X.Y) para incremento automático de build
-├── docs/                  # Material de referência (PDF original, tradução MD, specs)
-├── images/                # Referências artísticas (VeniceAI*.*) e artes-fonte
-├── MSXgl/                 # Biblioteca MSXgl
-├── src/                   # Código-fonte C (SDCC + MSXgl) [a criar no Kit 2.x]
-├── assets/                # Gráficos convertidos, fontes, mapas e áudio [a criar]
-├── tools/                 # Scripts de build, bump de versão e conversão [a criar]
-└── build/                 # Artefatos compilados (.COM, arquivos de dados) [a criar]
+├── build.bat              # Script principal de compilação (MSXgl + SDCC)
+├── project_config.js      # Configuração de build MSXgl (MSX 2+, DOS2, módulos)
+├── msxgl_config.h         # Opções dos módulos da biblioteca MSXgl
+├── tools/
+│   └── bump_version.js    # Incrementa Y automaticamente e gera src/version.h
+├── docs/                  # Material de referência (PDF original, tradução MD)
+├── images/                # Referências artísticas originais (VeniceAI*.*)
+├── MSXgl/                 # Biblioteca MSXgl + SDCC + Node embutidos
+├── src/                   # Código-fonte C modular (SDCC + MSXgl)
+│   ├── main.c             # Ponto de entrada MSX-DOS 2 e loop principal
+│   ├── version.h          # Gerado automaticamente a cada compilação
+│   ├── core/              # types.h, game_state, rng (d6/2d6)
+│   ├── platform/          # hw_system (Mapper 2048KB), hw_storage (SD/DOS2), hw_input
+│   ├── video/             # vdp_screen (SC7/SC12 + paleta), text_engine (80/64 col), gfx_loader
+│   ├── audio/             # audio_mgr (PSG/SCC/FM), music_bgm, sound_sfx
+│   ├── rules/             # deck, board, player, encounter, nemesis, memories
+│   ├── ui/                # ui_hud, ui_screens, ui_map
+│   └── data/              # codex_db (acesso ao Codex via SD/Mapper)
+└── assets/                # Recursos separados por mídia
+    ├── images/            # Ilustrações convertidas (.SC7, .SC12, paletas)
+    ├── music/             # Faixas BGM (FM / SCC)
+    ├── sound/             # Efeitos sonoros SFX (PSG)
+    ├── texts/             # Textos do Codex, história e UI
+    └── fonts/             # Fontes bitmap 6x8 (80 col) e 8x8 (64 col)
 ```
 
 ---

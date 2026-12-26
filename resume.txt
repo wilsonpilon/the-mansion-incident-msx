@@ -3,11 +3,11 @@ THE MANSION INCIDENT - MSX 2+ EDITION
 RESUMO DO QUE FOI FEITO (resume.txt)
 ================================================================================
 
-Release Atual : 1.1 - "The Shining" (Stephen King)
+Build Atual   : 1.2 - "The Shining" (Stephen King) [Release publicado: v1.1]
 Data          : 2026-11-26
 Plataforma    : MSX 2+ | 2048 KB Memory Mapper | MSX-DOS 2 | SD Disk
 Audio         : PSG + SCC + FM (OPLL)
-Toolchain     : SDCC + MSXgl
+Toolchain     : SDCC + MSXgl (MSX-DOS 2 .COM)
 Aviso         : Projeto pessoal e de aprendizado. Autor original (Travis
                 Brightfield - https://biggayuniverse.itch.io) ainda nao foi
                 consultado; sera contatado quando o jogo estiver mais avancado.
@@ -15,29 +15,33 @@ Aviso         : Projeto pessoal e de aprendizado. Autor original (Travis
 --------------------------------------------------------------------------------
 O QUE JA FOI FEITO
 --------------------------------------------------------------------------------
+[1.2 - Stub Compilavel & Arquitetura Modular] (2026-11-26)
+- Criacao da arquitetura modular de codigo em src/:
+  * core/     (types.h, game_state, rng d6/2d6)
+  * platform/ (hw_system/Mapper 2048KB, hw_storage/DOS2, hw_input)
+  * video/    (vdp_screen SC7+SC12 + paleta gotica 16 cores, text_engine, gfx_loader)
+  * audio/    (audio_mgr PSG+SCC+FM, music_bgm, sound_sfx)
+  * rules/    (deck 54 cartas, board, player/inventario, encounter, nemesis, memories)
+  * ui/       (ui_hud, ui_screens, ui_map)
+  * data/     (codex_db)
+- Criacao das pastas de assets separadas por tipo:
+  * assets/images/, assets/music/, assets/sound/, assets/texts/, assets/fonts/
+- Configuracao de build MSXgl (build.bat, project_config.js, msxgl_config.h) e
+  incremento automatico de Y a cada compilacao (tools/bump_version.js -> src/version.h).
+- Primeira compilacao validada com sucesso via SDCC + MSXgl:
+  * out/mansion.com (14.030 bytes)
+  * emul/dsk/DOS2_mansion.dsk (disco 720K bootavel MSX-DOS 2)
+
 [1.1 - The Shining] (2026-11-26)
-- Leitura e estudo completo do RPG solo original "The Mansion Incident" (v1.11,
-  30 paginas), mapeando regras, 4 protagonistas, 54 cartas do Codex, tabuleiro
-  de cartas, Backtracking, Nemesis, Big Bads, Memorias/Grit e Death Saves.
-- Analise das referencias visuais em images/VeniceAI*.* e definicao da direcao
-  artistica (gravura gotica / bico-de-pena de alto contraste em preto, cinza,
-  pergaminho/sepia e vermelho-sangue), alinhada a SCREEN 7 (80/64 colunas +
-  ilustracoes) e SCREEN 12 (telas especiais) do MSX 2+.
-- Definicao da politica de releases X.Y:
-  * Y incrementado automaticamente a cada compilacao.
-  * X incrementado a cada novo kit/conjunto de funcoes entregue.
-  * Codinomes de livros de Stephen King, Neil Gaiman e Clive Barker.
-- Criacao do documento vivo OUTLINE.md com visao geral, especificacao tecnica,
-  direcao de arte, status atual e roadmap dividido em 10 kits.
-- Atualizacao do README.md com aviso de projeto pessoal/aprendizado, creditos e
-  link para o itch.io do autor original, e 3 ilustracoes de referencia.
-- Criacao dos arquivos VERSION (1.1), CHANGELOG.md e deste resume.txt.
-- Registro do Release 1.1 no repositorio Git.
+- Leitura e estudo completo do RPG solo original (v1.11, 30 paginas).
+- Analise visual das referencias em images/VeniceAI*.* e definicao da paleta.
+- Criacao de OUTLINE.md, README.md ilustrado, resume.txt, CHANGELOG.md, VERSION.
+- Publicacao do Release v1.1 no GitHub.
 
 --------------------------------------------------------------------------------
 PROXIMOS PASSOS IMEDIATOS (Kit 2.x - "Coraline" / Neil Gaiman)
 --------------------------------------------------------------------------------
-- Configurar projeto base em SDCC + MSXgl para MSX-DOS 2 (.COM) com Mapper.
-- Criar script de build com incremento automatico de Y (VERSION -> version.h).
-- Implementar prototipo de tela SCREEN 7 com motor de texto em 80/64 colunas.
+- Implementar word-wrap, paginacao e acentuacao PT-BR no text_engine (80/64 col).
+- Testar o mansion.com no openMSX com MSX 2+ (2048 KB Mapper, SCC, FM).
+- Avancar para a tela de selecao de protagonista e o prologo The Foyer.
 ================================================================================

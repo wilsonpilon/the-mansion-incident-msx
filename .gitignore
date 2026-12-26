@@ -53,3 +53,16 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# MSXgl / SDCC build outputs
+out/
+emul/
+*.rel
+*.ihx
+*.lst
+*.rst
+*.sym
+*.lk
+*.noi
+*.cdb
+*.adb

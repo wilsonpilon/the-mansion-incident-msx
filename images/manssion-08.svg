@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+<rect width="900" height="700" fill="#141110"/>
+<rect x="14" y="14" width="872" height="672" fill="none" stroke="#b3232c" stroke-width="2" opacity=".55"/>
+<rect x="26" y="26" width="848" height="648" fill="none" stroke="#b3232c" stroke-width="1" opacity=".2"/>
+<text x="40" y="86" font-family="Georgia,serif" font-size="54" font-weight="bold" fill="#b3232c">08</text>
+<text x="118" y="72" font-family="Georgia,serif" font-size="21" fill="#e8e1d6">Retrato de Rachel Hall</text>
+<text x="118" y="96" font-family="ui-monospace,monospace" font-size="12" fill="#9d938a">images/manssion-08.png &#183; pagina ~10</text>
+<line x1="40" y1="112" x2="860" y2="112" stroke="#b3232c" stroke-width="1" opacity=".3"/>
+<text x="40" y="140" font-family="ui-sans-serif,sans-serif" font-size="13" fill="#cdc4b8">Recorte o retrato, se existir nesta edição.</text>
+<rect x="40" y="158" width="820" height="500" fill="#0e0c0b" stroke="#b3232c" stroke-width="1.5" stroke-dasharray="7 6" opacity=".8"/>
+<text x="450" y="400" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="14" fill="#5a534c">cole aqui o recorte e salve como manssion-08.png</text>
+<text x="450" y="424" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#3f3934">The Mansion Incident &#183; Travis Brightfield &#183; CC BY-NC-SA 4.0</text>
+</svg>
